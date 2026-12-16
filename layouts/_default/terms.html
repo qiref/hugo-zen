@@ -1,17 +1,70 @@
 {{ partial "header.html" . }}
 
-<div class="page-header">
-  <h1 class="page-title">{{ .Title }}</h1>
-  <span class="page-count">{{ len .Data.Terms }} 个标签</span>
-</div>
+{{- $allPages := where site.RegularPages "Section" "in" (slice "post" "note") -}}
+{{- if eq (len $allPages) 0 }}{{ $allPages = site.RegularPages }}{{ end -}}
+{{- $coreThreshold := default 3 .Site.Params.coreTagThreshold -}}
 
-<div class="tags-cloud">
-  {{ range .Data.Terms.ByCount }}
-  <a class="tag-pill" href="{{ .Page.RelPermalink }}">
-    <span class="tag-pill-name">{{ .Page.Title }}</span>
-    <span class="tag-pill-count">{{ .Count }}</span>
-  </a>
-  {{ end }}
-</div>
+{{- $core := slice -}}
+{{- range .Data.Terms.ByCount -}}
+  {{- if ge .Count $coreThreshold -}}
+    {{- $core = $core | append . -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $topics := slice -}}
+{{- range .Data.Terms.Alphabetical -}}
+  {{- if lt .Count $coreThreshold -}}
+    {{- $topics = $topics | append . -}}
+  {{- end -}}
+{{- end -}}
+
+<main class="list-container">
+  <div class="page-topbar">
+    <a class="page-back-link" href="{{ "/" | relURL }}" aria-label="{{ i18n "back_home" }}" title="{{ i18n "back_home" }}">{{ partial "icon_back.html" . }}</a>
+    {{ partial "page_tools.html" . }}
+  </div>
+
+  <header class="list-header">
+    <h1 class="list-title">{{ i18n "nav_tags_title" }}</h1>
+    <div class="list-meta">
+      <span>{{ i18n "topics_count" (dict "Count" (len .Data.Terms)) }}</span>
+      <span class="meta-sep">·</span>
+      <span>{{ i18n "articles_count" (dict "Count" (len $allPages)) }}</span>
+    </div>
+  </header>
+
+  <div class="tags-directory">
+    {{- if gt (len $core) 0 }}
+    <section class="tags-section">
+      <div class="tags-section-col">
+        <h2 class="tags-section-label">{{ i18n "tags_core" }}</h2>
+      </div>
+      <div class="tags-core-grid">
+        {{- range $core }}
+        <a class="tag-core-link" href="{{ .Page.RelPermalink }}">
+          <span class="tag-label"><span class="tag-hash">#</span>{{ .Page.Title }}</span>
+          <span class="tag-count">{{ .Count }}</span>
+        </a>
+        {{- end }}
+      </div>
+    </section>
+    {{- end }}
+
+    {{- if gt (len $topics) 0 }}
+    <section class="tags-section">
+      <div class="tags-section-col">
+        <h2 class="tags-section-label">{{ i18n "tags_index" }}</h2>
+      </div>
+      <div class="tags-index-flow">
+        {{- range $topics }}
+        <a class="tag-index-link" href="{{ .Page.RelPermalink }}">
+          <span class="tag-hash">#</span><span class="tag-name">{{ .Page.Title }}</span><span class="tag-index-count">{{ .Count }}</span>
+        </a>
+        {{- end }}
+      </div>
+    </section>
+    {{- end }}
+  </div>
+</main>
 
 {{ partial "footer.html" . }}

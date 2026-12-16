@@ -1,19 +1,19 @@
 ---
-title: "Hugo Zen 主题快速上手与排版指南"
+title: "Getting Started with Hugo Zen"
 date: 2026-01-15
 author: "Hugo Zen"
-tags: ["Hugo", "Theme", "Guide"]
+tags: ["Hugo", "Typography", "Guide"]
 categories: ["Documentation"]
 toc: true
 ---
 
-本文展示 **Hugo Zen** 主题的正文排版、多级标题阶梯、表格、引用块、代码高亮以及右侧悬浮目录（TOC）的交互效果。
+This post demonstrates **Hugo Zen**'s Swiss-editorial layout: a focused 660px prose column, flush-left borderless `IBM Plex Mono` code blocks expanding up to 900px, compact editorial tables, and the piano-key sidebar table of contents.
 
 ---
 
-## 一、快速配置
+## Quick Configuration
 
-在站点根目录的 `config.yaml` 中指定 `theme: "hugo-zen"`，并开启 JSON 搜索索引输出与 Chroma 编译期语法高亮：
+Set `theme: "hugo-zen"` in your `config.yaml`, enable the JSON output for the `⌘K` command palette, and turn on Chroma CSS classes:
 
 ```yaml
 theme: "hugo-zen"
@@ -29,9 +29,9 @@ markup:
     tabWidth: 4
 ```
 
-## 二、代码高亮展示
+## Dual-Ink Syntax Highlighting
 
-### 1. Go 语言示例
+### Go Example
 
 ```go
 package main
@@ -42,7 +42,7 @@ import (
 	"time"
 )
 
-// Server 定义极简 HTTP 服务配置
+// Server defines a minimal HTTP server configuration.
 type Server struct {
 	Addr    string
 	Timeout time.Duration
@@ -61,7 +61,7 @@ func (s *Server) Start(ctx context.Context) error {
 }
 ```
 
-### 2. Java 语言示例
+### Java Example
 
 ```java
 package io.zen.demo;
@@ -86,16 +86,13 @@ public class StreamExample {
 }
 ```
 
-## 三、表格与引用排版
+## Tables & Quotes
 
-### 1. 数据表格
-
-| 组件模块 | 快捷键 / 触发方式 | 依赖方式 |
+| Component | Trigger / Shortcut | Implementation |
 | :--- | :--- | :--- |
-| 全文搜索面板 | `⌘K` / `Ctrl+K` 或 `/` | 编译期 `/index.json` + 原生 JS |
-| 悬浮章节目录 | 滚动监听 + 鼠标悬停展开 | Hugo `.TableOfContents` |
-| 语法高亮 | 编译期自动渲染 | Hugo Chroma (`Atom One Light`) |
+| Command Palette | `⌘K` / `Ctrl+K` | Compile-time `/index.json` + vanilla JS |
+| Piano-Key Sidebar TOC | Hover / scroll-spy | Hugo `.Fragments.Headings` |
+| Syntax Highlighting | Compile-time | Hugo Chroma + Dual-Ink `IBM Plex Mono` |
+| Dark Mode | Toggle / `prefers-color-scheme` | CSS custom properties (`data-mode`) |
 
-### 2. 引用块与行内代码
-
-> 大道至简：好的工具应当在阅读时隐形，只留下清晰的结构与内容本身。通过 `:not(pre) > code` 规则，正文中的行内代码如 `go build -o app` 与标题中的 `Server.Start()` 均能保持恰当的字号比例。
+> Simplicity is the ultimate sophistication: a reading interface should step out of the way so structure and ideas take center stage. Inline code such as `go build -o app` or `Server.Start()` blends seamlessly into the line rhythm without heavy grey boxes.

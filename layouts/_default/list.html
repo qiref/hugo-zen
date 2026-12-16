@@ -1,30 +1,64 @@
 {{ partial "header.html" . }}
 
-{{ $pages := .Pages }}
-{{ if .IsHome }}
-  {{ $pages = where site.RegularPages "Type" "==" "post" }}
-{{ else if eq .Section "note" }}
-  {{ $pages = where .Pages "Type" "==" "note" }}
-{{ else }}
-  {{ $pages = where .Pages "Section" "!=" "" }}
-{{ end }}
+{{- $pages := .Pages -}}
+{{- if eq .Section "note" }}
+  {{- $pages = where .Pages "Type" "==" "note" -}}
+{{- else if eq .Section "post" }}
+  {{- $pages = where .Pages "Type" "==" "post" -}}
+{{- else }}
+  {{- $pages = where .Pages "Section" "!=" "" -}}
+{{- end }}
 
-{{ if not .IsHome }}
-<div class="page-header">
-  <h1 class="page-title">{{ .Title | markdownify }}</h1>
-  <span class="page-count">{{ len $pages }} 篇</span>
-</div>
-{{ end }}
+<main class="list-container">
+  <div class="page-topbar">
+    {{- if eq .Kind "term" }}
+    <a class="page-back-link" href="{{ "tags/" | relURL }}" aria-label="{{ i18n "back_tags" }}" title="{{ i18n "back_tags" }}">{{ partial "icon_back.html" . }}</a>
+    {{- else }}
+    <a class="page-back-link" href="{{ "/" | relURL }}" aria-label="{{ i18n "back_home" }}" title="{{ i18n "back_home" }}">{{ partial "icon_back.html" . }}</a>
+    {{- end }}
+    {{ partial "page_tools.html" . }}
+  </div>
 
-{{ .Content }}
+  <header class="list-header">
+    {{- $title := .Title -}}
+    {{- if and (eq .Section "post") (eq .Kind "section") }}{{ $title = i18n "section_post" }}{{ end -}}
+    {{- if and (eq .Section "note") (eq .Kind "section") }}{{ $title = i18n "section_note" }}{{ end -}}
+    <h1 class="list-title">{{ if eq .Kind "term" }}<span class="list-title-hash">#</span>{{ end }}{{ $title | markdownify }}</h1>
+    <div class="list-meta">
+      <span>{{ i18n "post_count_total" (dict "Count" (len $pages)) }}</span>
+    </div>
+  </header>
 
-<ul class="post-list">
-  {{ range $pages.ByDate.Reverse }}
-  <li class="post-item">
-    <span class="date">{{ .Date.Format "2006/01/02" }}</span>
-    <a href="{{ .RelPermalink }}">{{ .Title | markdownify }}</a>
-  </li>
-  {{ end }}
-</ul>
+  {{- if .Content }}
+  <div class="list-intro">{{ .Content }}</div>
+  {{- end }}
+
+  <section class="archive-stream">
+    {{- range $pages.ByDate.Reverse.GroupByDate "2006" }}
+    <div class="archive-year-group">
+      <div class="archive-year-col">
+        <span class="archive-year">{{ .Key }}</span>
+      </div>
+      <ul class="archive-list">
+        {{- range .Pages }}
+        <li class="archive-row">
+          <a href="{{ .RelPermalink }}" class="archive-link">
+            <span class="archive-link-main">
+              <span class="archive-title">{{ .Title | markdownify }}</span>
+              {{- if ne $.Kind "term" }}
+              {{- with .Params.tags }}
+              <span class="archive-tag-inline">#{{ index . 0 }}</span>
+              {{- end }}
+              {{- end }}
+            </span>
+            <time class="archive-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "01 / 02" }}</time>
+          </a>
+        </li>
+        {{- end }}
+      </ul>
+    </div>
+    {{- end }}
+  </section>
+</main>
 
 {{ partial "footer.html" . }}

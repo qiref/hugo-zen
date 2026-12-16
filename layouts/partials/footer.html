@@ -1,11 +1,72 @@
-  <footer>
-  {{ partial "comments.html" . }}
-  <script src="{{ "js/main.js" | relURL }}" defer></script>
-  {{ partial "foot_custom.html" . }}
-  {{ with .Site.Params.footer }}
-  <hr/>
-  {{ replace . "{Year}" now.Year | markdownify }}
-  {{ end }}
-  </footer>
+{{- $footerMenu := .Site.Menus.footer -}}
+{{- if not $footerMenu -}}
+  {{- $footerMenu = slice -}}
+  {{- range .Site.Menus.main -}}
+    {{- if ne .URL "/" -}}
+      {{- $footerMenu = $footerMenu | append . -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $hasNotes := gt (len (where site.RegularPages "Type" "==" "note")) 0 -}}
+{{- $hasAbout := ne (site.GetPage "/about") nil -}}
+
+{{- $zenI18n := dict
+  "navHome" (i18n "nav_home")
+  "navHomeHint" (i18n "nav_home_hint")
+  "sectionPost" (i18n "section_post")
+  "sectionNote" (i18n "section_note")
+  "navTags" (i18n "nav_tags")
+  "navAbout" (i18n "nav_about")
+  "searchAriaCtrl" (i18n "search_aria_ctrl")
+  "searchTitleCtrl" (i18n "search_title_ctrl")
+  "searchQuickJump" (i18n "search_quick_jump")
+  "searchRecent" (i18n "search_recent")
+  "searchResults" (i18n "search_results")
+  "searchTotalTpl" (i18n "search_total_tpl")
+  "searchFoundTpl" (i18n "search_found_tpl")
+  "searchFoundTopTpl" (i18n "search_found_top_tpl")
+  "searchEmptyTpl" (i18n "search_empty_tpl")
+  "searchBrowseTags" (i18n "search_browse_tags")
+  "themeToLight" (i18n "theme_to_light")
+  "themeToDark" (i18n "theme_to_dark")
+  "themeHint" (i18n "theme_hint")
+  "copyHeadingLink" (i18n "copy_heading_link")
+  "commentsFallbackPrefix" (i18n "comments_fallback_prefix")
+  "commentsFallbackLink" (i18n "comments_fallback_link")
+  "heatmapJumpTpl" (i18n "heatmap_jump_tpl")
+  "heatmapCellTpl" (i18n "heatmap_cell_tpl")
+  "hasNotes" $hasNotes
+  "hasAbout" $hasAbout
+-}}
+
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <span class="footer-copy">
+          {{- if .Site.Params.copyright -}}
+            {{ replace .Site.Params.copyright "{Year}" (printf "%d" now.Year) | markdownify }}
+          {{- else if .Site.Params.since -}}
+            © {{ .Site.Params.since }} – {{ now.Year }} <a href="{{ "/" | relURL }}">{{ .Site.Title }}</a>
+          {{- else if .Site.Params.footer -}}
+            {{ replace .Site.Params.footer "{Year}" (printf "%d" now.Year) | markdownify }}
+          {{- else -}}
+            © {{ now.Year }} <a href="{{ "/" | relURL }}">{{ .Site.Title }}</a>
+          {{- end -}}
+        </span>
+        {{- if gt (len $footerMenu) 0 }}
+        <span class="footer-links">
+          {{- range $idx, $item := $footerMenu -}}
+          {{- if gt $idx 0 }}<span>·</span>{{ end -}}
+          {{- $isExt := or (hasPrefix $item.URL "http://") (hasPrefix $item.URL "https://") -}}
+          <a href="{{ if $isExt }}{{ $item.URL }}{{ else }}{{ $item.URL | relURL }}{{ end }}"{{ if $isExt }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ $item.Name }}</a>
+          {{- end -}}
+        </span>
+        {{- end }}
+      </div>
+    </footer>
+
+    <script type="application/json" id="zen-config">{{ $zenI18n | jsonify | safeJS }}</script>
+    <script src="{{ "js/hugo-zen.js" | relURL }}" defer></script>
+    {{ partial "foot_custom.html" . }}
   </body>
 </html>

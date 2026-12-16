@@ -1,0 +1,127 @@
+# Chinese (zh) localization for Hugo Zen
+
+nav_home:
+  other: "首页"
+nav_home_hint:
+  other: "全部归档"
+section_post:
+  other: "技术文章"
+section_note:
+  other: "思考随笔"
+section_all:
+  other: "全部"
+badge_note:
+  other: "随笔"
+nav_tags:
+  other: "全部标签"
+nav_tags_title:
+  other: "标签"
+nav_about:
+  other: "关于"
+
+back_home:
+  other: "返回首页"
+back_tags:
+  other: "返回全部标签"
+back_top:
+  other: "返回顶部"
+top_short:
+  other: "顶部 ↑"
+
+filter_aria:
+  other: "文章筛选"
+toc_label:
+  other: "目录"
+toc_aria:
+  other: "文章目录"
+article_nav_aria:
+  other: "文章导航"
+reading_progress:
+  other: "阅读进度"
+read_time:
+  other: "约 {{ .Count }} 分钟"
+date_format_full:
+  other: "2006 年 1 月 2 日"
+post_count_total:
+  other: "共 {{ .Count }} 篇"
+topics_count:
+  other: "{{ .Count }} 个主题"
+articles_count:
+  other: "{{ .Count }} 篇文章"
+tags_core:
+  other: "核心主题"
+tags_index:
+  other: "专题索引"
+
+heatmap_title:
+  other: "写作足迹"
+heatmap_aria:
+  other: "写作足迹热力图"
+heatmap_sub:
+  other: "5 年 · {{ .Count }} 篇"
+heatmap_jump_tpl:
+  other: "跳转到 {year} 年文章"
+heatmap_cell_tpl:
+  other: "{year}年{month}月 第{week}周：{count} 篇"
+
+search_aria:
+  other: "站内搜索 (⌘K)"
+search_title:
+  other: "搜索与跳转 (⌘K)"
+search_aria_ctrl:
+  other: "站内搜索 (Ctrl+K)"
+search_title_ctrl:
+  other: "搜索与跳转 (Ctrl+K)"
+search_dialog_aria:
+  other: "站内搜索与快捷跳转"
+search_placeholder:
+  other: "搜索文章标题、标签或正文..."
+search_clear:
+  other: "清空输入"
+search_close:
+  other: "关闭 (ESC)"
+search_hint_select:
+  other: "↑↓ 选择"
+search_hint_open:
+  other: "↵ 打开"
+search_hint_close:
+  other: "ESC 关闭"
+search_quick_jump:
+  other: "快速前往"
+search_recent:
+  other: "最近文章"
+search_results:
+  other: "搜索结果"
+search_total_tpl:
+  other: "共 {count} 篇"
+search_found_tpl:
+  other: "找到 {count} 篇"
+search_found_top_tpl:
+  other: "找到 {count} 篇 · 显示前 20"
+search_empty_tpl:
+  other: "没有找到与 “{query}” 相关的文章"
+search_browse_tags:
+  other: "浏览全部标签 →"
+
+theme_toggle:
+  other: "切换浅色/深色模式"
+theme_to_light:
+  other: "切换浅色模式"
+theme_to_dark:
+  other: "切换深色模式"
+theme_hint:
+  other: "外观"
+
+copy_heading_link:
+  other: "复制章节链接"
+comments_fallback_prefix:
+  other: "评论区加载受限 · "
+comments_fallback_link:
+  other: "前往 GitHub Issues 参与讨论 ↗"
+
+not_found_title:
+  other: "页面未找到"
+not_found_desc:
+  other: "你访问的链接可能已移动或不存在。"
+not_found_search:
+  other: "站内搜索"

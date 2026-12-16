@@ -1,0 +1,9 @@
+{{- /* Recursively extract top-level H1 and H2 headings for the table of contents */ -}}
+{{- range . -}}
+  {{- if and .ID (le .Level 2) -}}
+  <li class="toc-item toc-level-{{ .Level }}"><a href="#{{ .ID }}">{{ .Title | plainify | htmlUnescape }}</a></li>
+  {{- end -}}
+  {{- if .Headings -}}
+    {{- partial "toc_items.html" .Headings -}}
+  {{- end -}}
+{{- end -}}

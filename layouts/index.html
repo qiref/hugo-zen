@@ -1,22 +1,64 @@
 {{ partial "header.html" . }}
 
-{{ .Content }}
+{{- $posts := where site.RegularPages "Type" "==" "post" -}}
+{{- $notes := where site.RegularPages "Type" "==" "note" -}}
+{{- $all := where site.RegularPages "Section" "in" (slice "post" "note") -}}
+{{- if eq (len $all) 0 -}}
+  {{- $all = site.RegularPages -}}
+  {{- $posts = $all -}}
+{{- end -}}
+{{- $hasNotes := gt (len $notes) 0 -}}
 
-{{ $pages := where site.RegularPages "Type" "==" "post" }}
-{{ $limit := default 25 .Site.Params.homePostLimit }}
+<main class="home-container">
+  <h1 class="sr-only">{{ .Site.Title }}</h1>
+  <div class="home-toolbar">
+    <div class="home-brand-col">
+      <a class="home-brand" href="{{ "/" | relURL }}">{{ .Site.Title }}</a>
+    </div>
+    <div class="home-toolbar-main">
+      <nav class="home-tabs" role="tablist" aria-label="{{ i18n "filter_aria" }}">
+        <button class="home-tab is-active" type="button" role="tab" aria-selected="true" data-filter="post">{{ i18n "section_post" }}<span class="tab-count">{{ len $posts }}</span></button>
+        {{- if $hasNotes }}
+        <button class="home-tab" type="button" role="tab" aria-selected="false" data-filter="note">{{ i18n "section_note" }}<span class="tab-count">{{ len $notes }}</span></button>
+        <button class="home-tab" type="button" role="tab" aria-selected="false" data-filter="all">{{ i18n "section_all" }}<span class="tab-count">{{ len $all }}</span></button>
+        {{- end }}
+      </nav>
+      {{ partial "page_tools.html" . }}
+    </div>
+  </div>
 
-<ul class="post-list">
-  {{ range first $limit $pages.ByDate.Reverse }}
-  <li class="{{ .Type }}-item">
-    <span class="date">{{ .Date.Format "2006/01/02" }}</span>
-    <a href="{{ .RelPermalink }}">{{ .Title | markdownify }}</a>
-  </li>
-  {{ end }}
-</ul>
+  <section class="archive-stream" id="home-archive">
+    {{- range $all.ByDate.Reverse.GroupByDate "2006" }}
+    <div class="archive-year-group" id="year-{{ .Key }}" data-year-group data-year="{{ .Key }}">
+      <div class="archive-year-col">
+        <span class="archive-year">{{ .Key }}</span>
+      </div>
+      <ul class="archive-list">
+        {{- range .Pages }}
+        <li class="archive-row" data-section="{{ .Section }}">
+          <a href="{{ .RelPermalink }}" class="archive-link">
+            <span class="archive-link-main">
+              <span class="archive-title">{{ .Title | markdownify }}</span>
+              {{- if eq .Section "note" }}
+              <span class="archive-tag-inline is-note">{{ i18n "badge_note" }}</span>
+              {{- else }}
+                {{- with .Params.tags }}
+                <span class="archive-tag-inline">#{{ index . 0 }}</span>
+                {{- end }}
+              {{- end }}
+            </span>
+            <time class="archive-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "01 / 02" }}</time>
+          </a>
+        </li>
+        {{- end }}
+      </ul>
+    </div>
+    {{- end }}
+  </section>
 
-{{ if ne .Site.Params.enableHeatmap false }}
-<!-- 博客文章热力图 -->
-{{ partial "heatmap.html" . }}
-{{ end }}
+  {{- if ne .Site.Params.enableHeatmap false }}
+  {{ partial "heatmap.html" . }}
+  {{- end }}
+</main>
 
 {{ partial "footer.html" . }}

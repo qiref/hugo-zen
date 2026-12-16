@@ -1,46 +1,141 @@
 {{ partial "header.html" . }}
-<div class="article-meta">
-  <h1 class="article-title">{{ .Title | markdownify }}</h1>
-  {{- $hasAuthor := .Params.author -}}
-  {{- $hasDate := gt .Params.date 0 -}}
-  {{- $categories := $.Param "categories" -}}
-  {{- $tags := $.Param "tags" -}}
-  {{- if or $hasAuthor $hasDate $categories $tags }}
-  <div class="article-info">
-    {{- if $hasDate }}
-    <time class="article-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006/01/02" }}</time>
-    {{- end }}
-    {{- with $hasAuthor }}
-    {{- if $hasDate }}<span class="meta-sep">·</span>{{ end }}
-    <span class="article-author">{{ . }}</span>
-    {{- end }}
-    {{- if or $categories $tags }}
-    {{- if or $hasDate $hasAuthor }}<span class="meta-sep">·</span>{{ end }}
-    <div class="article-tags">
-      {{- range $i := (slice "categories" "tags") }}
-      {{- with ($.Param $i) }}
-      {{- range $k := . }}
-      <a class="article-tag" href="{{ relURL (print "/" $i "/" $k | urlize) }}">{{ $k }}</a>
-      {{- end }}
-      {{- end }}
+
+{{- $tocItems := "" -}}
+{{- $tocPiano := "" -}}
+{{- if ne .Params.toc false -}}
+  {{- $tocItems = trim (partial "toc_items.html" .Fragments.Headings) " \n\r\t" -}}
+  {{- $tocPiano = trim (partial "toc_piano.html" .Fragments.Headings) " \n\r\t" -}}
+{{- end -}}
+{{- $hasToc := ne $tocItems "" -}}
+
+{{- /* Estimate prose-only reading time (excluding fenced code blocks) */ -}}
+{{- $proseOnly := replaceRE "(?s)<pre[^>]*>.*?</pre>" "" .Content | plainify -}}
+{{- $proseNoSpace := replaceRE "\\s+" "" $proseOnly -}}
+{{- $charCount := len (split $proseNoSpace "") -}}
+{{- $wordCount := len (split (trim $proseOnly " \n\r\t") " ") -}}
+{{- $isCJK := hasPrefix .Site.Language.Lang "zh" -}}
+{{- $readMins := cond $isCJK (div $charCount 400) (div $wordCount 200) -}}
+{{- if lt $readMins 1 }}{{ $readMins = 1 }}{{ end -}}
+
+{{- $utterances := .Site.Params.utterances -}}
+{{- $showComments := false -}}
+{{- if and $utterances $utterances.repo -}}
+  {{- if isset .Params "comments" -}}
+    {{- $showComments = .Params.comments -}}
+  {{- else -}}
+    {{- $showComments = eq .Section "post" -}}
+  {{- end -}}
+{{- end -}}
+
+<!-- Compact sticky reading bar for viewports < 1120px -->
+<div class="mobile-sticky-bar" id="mobile-sticky-bar" aria-hidden="true">
+  <div class="mobile-sticky-inner">
+    <a href="#article-top" class="mobile-sticky-title" title="{{ i18n "back_top" }}">{{ .Title | markdownify }}</a>
+    <div class="mobile-sticky-actions">
+      {{- if $hasToc }}
+      <div class="toc-dropdown-wrap">
+        <button type="button" class="toc-trigger" id="mobile-toc-trigger" aria-expanded="false" aria-controls="mobile-toc-popover">
+          <span class="toc-trigger-label" id="mobile-toc-label">{{ i18n "toc_label" }}</span>
+          <svg class="toc-chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M2.5 4.5L6 8l3.5-3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <div class="toc-popover" id="mobile-toc-popover" role="region" aria-label="{{ i18n "toc_aria" }}">
+          <div class="toc-popover-header">
+            <span>{{ i18n "toc_label" }}</span>
+            <span class="toc-progress-pct" data-progress-pct>0%</span>
+          </div>
+          <div class="toc-popover-body">
+            <nav class="toc-nav" aria-label="{{ i18n "toc_aria" }}"><ul>{{ $tocItems | safeHTML }}</ul></nav>
+          </div>
+        </div>
+      </div>
+      {{- else }}
+      <a href="#article-top" class="toc-trigger">{{ i18n "top_short" }}</a>
       {{- end }}
     </div>
-    {{- end }}
+    <div class="reading-progress-bar" data-progress-bar aria-hidden="true"></div>
   </div>
-  {{- end }}
 </div>
 
-{{ if and (ne .Params.toc false) (in .TableOfContents "<li>") }}
-<aside class="toc-sidebar" id="toc-sidebar" aria-label="文章目录">
-  <div class="toc-lines" id="toc-lines" aria-hidden="true"></div>
-  <div class="toc-card" id="toc-card">
-    {{ .TableOfContents }}
+<div class="article-shell{{ if not $hasToc }} no-toc{{ end }}" id="article-top">
+  <div class="page-topbar article-topbar">
+    <a class="page-back-link" href="{{ "/" | relURL }}" aria-label="{{ i18n "back_home" }}" title="{{ i18n "back_home" }}">{{ partial "icon_back.html" . }}</a>
+    {{ partial "page_tools.html" . }}
   </div>
-</aside>
-{{ end }}
 
-<main>
-{{ .Content }}
-</main>
+  {{- if $hasToc }}
+  <aside class="toc-sidebar" id="toc-sidebar" aria-label="{{ i18n "article_nav_aria" }}">
+    <div class="toc-sidebar-inner">
+      <div class="sidebar-sticky-head" id="sidebar-sticky-head">
+        <a href="#article-top" class="sidebar-article-title" title="{{ i18n "back_top" }}">{{ .Title | markdownify }}</a>
+        <div class="sidebar-progress-row" aria-label="{{ i18n "reading_progress" }}">
+          <div class="sidebar-progress-track" aria-hidden="true">
+            <div class="sidebar-progress-fill" data-progress-bar></div>
+          </div>
+          <span class="sidebar-pct" data-progress-pct>0%</span>
+        </div>
+      </div>
+
+      <div class="sidebar-toc-stage" id="sidebar-toc-stage">
+        <div class="toc-piano" id="sidebar-toc-piano" aria-hidden="true">
+          <div class="toc-nav toc-piano-nav"><ul>{{ $tocPiano | safeHTML }}</ul></div>
+        </div>
+        <div class="sidebar-toc-nav" id="sidebar-toc-nav">
+          <nav class="toc-nav" aria-label="{{ i18n "toc_aria" }}"><ul>{{ $tocItems | safeHTML }}</ul></nav>
+        </div>
+      </div>
+    </div>
+  </aside>
+  {{- end }}
+
+  <article class="editorial-article">
+    <header class="article-hero">
+      <h1 class="article-title">{{ .Title | markdownify }}</h1>
+
+      <div class="article-meta-bar">
+        {{- $hasMeta := false -}}
+        {{- if gt .Date.Year 1 }}
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format (i18n "date_format_full") }}</time>
+        {{- $hasMeta = true -}}
+        {{- end }}
+        {{- with .Params.author }}
+        {{- if $hasMeta }}<span class="meta-sep">·</span>{{ end }}
+        <span>{{ . }}</span>
+        {{- $hasMeta = true -}}
+        {{- end }}
+        {{- if ge $charCount 30 }}
+        {{- if $hasMeta }}<span class="meta-sep">·</span>{{ end }}
+        <span>{{ i18n "read_time" (dict "Count" $readMins) }}</span>
+        {{- $hasMeta = true -}}
+        {{- end }}
+        {{- $categories := $.Param "categories" -}}
+        {{- $tags := $.Param "tags" -}}
+        {{- if or $categories $tags }}
+        {{- if $hasMeta }}<span class="meta-sep">·</span>{{ end }}
+        <span class="meta-tags">
+          {{- range $i := (slice "categories" "tags") }}
+          {{- with ($.Param $i) }}
+          {{- range $k := . }}
+          <a class="meta-tag-link" href="{{ relURL (print "/" $i "/" $k | urlize) }}">#{{ $k }}</a>
+          {{- end }}
+          {{- end }}
+          {{- end }}
+        </span>
+        {{- end }}
+      </div>
+    </header>
+
+    <div class="editorial-content" id="editorial-content">
+      {{ .Content }}
+    </div>
+
+    {{- if $showComments }}
+    <section class="article-comments">
+      {{ partial "comments.html" . }}
+    </section>
+    {{- end }}
+  </article>
+</div>
 
 {{ partial "footer.html" . }}

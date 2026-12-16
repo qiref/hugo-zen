@@ -1,0 +1,9 @@
+{{- /* Recursively generate decorative piano-key minimap bars (no duplicate text for Ctrl+F) */ -}}
+{{- range . -}}
+  {{- if and .ID (le .Level 2) -}}
+  <li class="toc-piano-item toc-level-{{ .Level }}"><a class="toc-piano-bar" href="#{{ .ID }}" tabindex="-1" aria-hidden="true"></a></li>
+  {{- end -}}
+  {{- if .Headings -}}
+    {{- partial "toc_piano.html" .Headings -}}
+  {{- end -}}
+{{- end -}}

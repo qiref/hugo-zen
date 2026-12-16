@@ -1,51 +1,53 @@
 baseurl: "https://example.com/"
-languageCode: "cn-zh"
-defaultContentLanguage: "zh"
+languageCode: "en-us"
+defaultContentLanguage: "en"
 title: "Hugo Zen"
 theme: "hugo-zen"
 googleAnalytics: ""
 enableEmoji: true
+hasCJKLanguage: true
 footnotereturnlinkcontents: "↩"
 
 permalinks:
-  note: "/note/:year/:month/:day/:slug/"
   post: "/post/:year/:month/:day/:slug/"
+  note: "/note/:year/:month/:day/:slug/"
 
 outputs:
   home: ["HTML", "RSS", "JSON"]
 
 menu:
-  main:
-    - name: Home
-      url: "/"
-      weight: 1
+  footer:
     - name: Posts
       url: "post/"
+      weight: 1
+    - name: Notes
+      url: "note/"
       weight: 2
     - name: Tags
       url: "tags/"
       weight: 3
-    - name: Note
-      url: "note/"
-      weight: 4
     - name: About
       url: "about/"
-      weight: 5
-    - name: Subscribe
+      weight: 4
+    - name: RSS
       url: "index.xml"
+      weight: 5
+    - name: GitHub
+      url: "https://github.com/qiref/hugo-zen"
       weight: 6
 
 params:
-  description: "A minimalist Hugo website powered by hugo-zen."
-  footer: "&copy; powered by [Hugo](https://gohugo.io/) & [Hugo Zen](https://github.com/qiref/hugo-zen) 2017 -- {Year}"
-  homePostLimit: 25
+  description: "A calm, Swiss-editorial Hugo theme for technical blogs and personal notes."
+  since: 2017
   enableHeatmap: true
   enableSearch: true
+  coreTagThreshold: 2
   utterances:
     repo: ""
     issueTerm: "pathname"
     label: "Comment"
     theme: "github-light"
+    darkTheme: "github-dark"
 
 markup:
   tableOfContents:

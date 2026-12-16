@@ -1,11 +1,11 @@
 name = "Hugo Zen"
 license = "MIT"
 licenselink = "https://github.com/qiref/hugo-zen/blob/master/LICENSE.md"
-description = "A clean, minimalist Hugo theme with Cmd+K instant search, floating TOC, contribution heatmap, and Atom One Light syntax highlighting."
+description = "A calm, Swiss-editorial Hugo theme with a piano-key sidebar TOC, Dual-Ink IBM Plex Mono code blocks, Cmd+K command palette, light/dark modes, and a 5-year writing heatmap."
 homepage = "https://github.com/qiref/hugo-zen"
-tags = ["minimal", "blog", "personal", "light", "clean", "simple", "minimalist", "search", "toc", "heatmap"]
-features = ["blog", "search", "toc", "heatmap", "utterances"]
-min_version = "0.100.0"
+tags = ["minimal", "blog", "personal", "light", "dark", "clean", "simple", "minimalist", "editorial", "search", "toc", "heatmap"]
+features = ["blog", "dark-mode", "search", "toc", "heatmap", "utterances", "i18n"]
+min_version = "0.111.0"
 
 [author]
   name = "qiref"
