@@ -13,13 +13,10 @@ This post demonstrates **Hugo Zen**'s Swiss-editorial layout: a focused 660px pr
 
 ## Quick Configuration
 
-Set `theme: "hugo-zen"` in your `config.yaml`, enable the JSON output for the `⌘K` command palette, and turn on Chroma CSS classes:
+Set `theme: "hugo-zen"` in your `config.yaml` and turn on Chroma CSS classes (Hugo's built-in native search works out of the box via the theme's `hugo.toml`):
 
 ```yaml
 theme: "hugo-zen"
-
-outputs:
-  home: ["HTML", "RSS", "JSON"]
 
 markup:
   highlight:
@@ -90,7 +87,7 @@ public class StreamExample {
 
 | Component | Trigger / Shortcut | Implementation |
 | :--- | :--- | :--- |
-| Command Palette | `⌘K` / `Ctrl+K` | Compile-time `/index.json` + vanilla JS |
+| Command Palette | `⌘K` / `Ctrl+K` | Hugo native search (`site.SearchClient`) + vanilla JS |
 | Piano-Key Sidebar TOC | Hover / scroll-spy | Hugo `.Fragments.Headings` |
 | Syntax Highlighting | Compile-time | Hugo Chroma + Dual-Ink `IBM Plex Mono` |
 | Dark Mode | Toggle / `prefers-color-scheme` | CSS custom properties (`data-mode`) |

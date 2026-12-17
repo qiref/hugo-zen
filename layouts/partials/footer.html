@@ -10,6 +10,20 @@
 
 {{- $hasNotes := gt (len (where site.RegularPages "Type" "==" "note")) 0 -}}
 {{- $hasAbout := ne (site.GetPage "/about") nil -}}
+{{- $searchablePages := where site.RegularPages.ByDate.Reverse "Type" "not in" (slice "search") -}}
+{{- $recentPosts := slice -}}
+{{- range first 5 $searchablePages -}}
+  {{- $tag := "" -}}
+  {{- with .Params.tags }}{{ $tag = index . 0 }}{{ end -}}
+  {{- $summary := trim (replaceRE "\\s+" " " (.Description | default .Summary | plainify)) " " | truncate 110 -}}
+  {{- $recentPosts = $recentPosts | append (dict
+    "title" .Title
+    "url" .RelPermalink
+    "date" (cond (gt .Date.Year 1) (.Date.Format "2006/01/02") "")
+    "tag" $tag
+    "summary" $summary
+  ) -}}
+{{- end -}}
 
 {{- $zenI18n := dict
   "navHome" (i18n "nav_home")
@@ -38,6 +52,8 @@
   "heatmapCellTpl" (i18n "heatmap_cell_tpl")
   "hasNotes" $hasNotes
   "hasAbout" $hasAbout
+  "totalPosts" (len $searchablePages)
+  "recentPosts" $recentPosts
 -}}
 
     <footer class="site-footer">

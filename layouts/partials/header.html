@@ -1,4 +1,4 @@
-{{- $lang := .Site.Language.Lang | default "en" -}}
+{{- $lang := .Site.Language.Locale | default .Site.Language.Name | default "en" -}}
 {{- if eq $lang "zh" }}{{ $lang = "zh-CN" }}{{ end -}}
 {{- $desc := .Description | default .Summary | default .Site.Params.description | plainify | truncate 160 -}}
 <!DOCTYPE html>
@@ -38,9 +38,19 @@
     {{ partial "head_custom.html" . }}
   </head>
   <body class="{{ if .IsHome }}is-home{{ else if .IsPage }}is-single{{ else }}is-list{{ end }}">
-    {{- if ne .Site.Params.enableSearch false }}
+    {{- $searchClientURL := "" -}}
+    {{- if ne .Site.Params.enableSearch false -}}
+      {{- with site.SearchClient -}}
+        {{- $client := . -}}
+        {{- if not hugo.IsDevelopment -}}
+          {{- $client = $client | minify | fingerprint -}}
+        {{- end -}}
+        {{- $searchClientURL = $client.RelPermalink -}}
+      {{- end -}}
+    {{- end -}}
+    {{- if $searchClientURL }}
     <div id="search-modal" class="search-modal" aria-hidden="true"
-         data-search-index="{{ "index.json" | relURL }}"
+         data-search-client="{{ $searchClientURL }}"
          data-url-home="{{ "/" | relURL }}"
          data-url-post="{{ "post/" | relURL }}"
          data-url-note="{{ "note/" | relURL }}"

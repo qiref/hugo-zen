@@ -14,7 +14,7 @@
       <a href="{{ "/" | relURL }}" class="not-found-link">{{ i18n "back_home" }}</a>
       <span class="meta-sep">·</span>
       <a href="{{ "tags/" | relURL }}" class="not-found-link">{{ i18n "nav_tags" }}</a>
-      {{- if ne .Site.Params.enableSearch false }}
+      {{- if and (ne .Site.Params.enableSearch false) site.SearchClient }}
       <span class="meta-sep">·</span>
       <button type="button" class="not-found-link" data-search-trigger>{{ i18n "not_found_search" }}</button>
       {{- end }}

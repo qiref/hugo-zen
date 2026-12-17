@@ -13,7 +13,7 @@
 {{- $proseNoSpace := replaceRE "\\s+" "" $proseOnly -}}
 {{- $charCount := len (split $proseNoSpace "") -}}
 {{- $wordCount := len (split (trim $proseOnly " \n\r\t") " ") -}}
-{{- $isCJK := hasPrefix .Site.Language.Lang "zh" -}}
+{{- $isCJK := hasPrefix .Site.Language.Name "zh" -}}
 {{- $readMins := cond $isCJK (div $charCount 400) (div $wordCount 200) -}}
 {{- if lt $readMins 1 }}{{ $readMins = 1 }}{{ end -}}
 

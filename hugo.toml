@@ -1,4 +1,16 @@
 [module]
   [module.hugoVersion]
     extended = false
-    min = "0.111.0"
+    min = "0.172.0"
+
+[search]
+  enable = true
+  positions = true
+
+  [search.fields]
+    title = 5
+    tags = 4
+    headings = 3
+    keywords = 3
+    summary = 2
+    content = 1

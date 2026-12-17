@@ -1,7 +1,7 @@
 # Hugo Zen
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/qiref/hugo-zen/blob/master/LICENSE.md)
-[![Hugo](https://img.shields.io/badge/Hugo-%E2%89%A50.111.0-ff4088.svg)](https://gohugo.io)
+[![Hugo](https://img.shields.io/badge/Hugo-%E2%89%A50.172.0-ff4088.svg)](https://gohugo.io)
 
 **Hugo Zen** is a calm, Swiss-editorial Hugo theme built for long-form technical writing, architecture essays, and personal notes. With zero frontend frameworks and no top navbar clutter, it pairs an uncluttered 660px prose measure with wide borderless code and diagram tracks, a piano-key scroll-spy sidebar TOC, an instant `⌘K` command palette, automatic light/dark modes, and a 5-year writing activity heatmap.
 
@@ -16,7 +16,7 @@
 - **Dual-Ink Borderless Source Code (`IBM Plex Mono`)**: Self-hosted Latin WOFF2 subsets of `IBM Plex Mono` paired with a high-contrast slate-ink Chroma syntax palette on the pure page canvas—zero boxes, zero visible scrollbars, rightward expansion up to `900px`, and a soft right-edge fade when horizontally scrollable.
 - **Seamless SVG Diagrams & Compact Tables**: Standalone SVGs, images, and Markdown tables align flush-left with prose and expand naturally up to `900px` without frames or forced centering. Dark mode automatically softens white-canvas SVGs to prevent glare.
 - **Light & Dark Modes (WCAG AA/AAA)**: Respects `prefers-color-scheme` with instant manual toggle, zero flash on load, and live theme synchronization for Utterances comments.
-- **Instant `⌘K` / `Ctrl+K` Command Palette**: Client-side full-text search across titles, tags, and body content with quick-jump navigation, entity-safe match highlighting, IME-friendly debouncing, and full keyboard control (`↑` `↓` `↵` `ESC`).
+- **Instant `⌘K` / `Ctrl+K` Command Palette (Hugo Native Search)**: Powered out of the box by Hugo's built-in chunked search index (`site.SearchClient`) with BM25 ranking, language stemming, CJK tokenization, typo tolerance, quick-jump navigation, entity-safe match highlighting, IME-friendly debouncing, and full keyboard control (`↑` `↓` `↵` `ESC`).
 - **5-Year Writing Activity Heatmap**: Borderless compact weekly heatmap on the homepage with clickable year jumps to the archive stream.
 - **Built-in i18n & Extensibility**: Ships with English (`en`) and Chinese (`zh`) translations, native Google Analytics 4 (`gtag.js`), lazy-loaded Utterances comments with offline fallback, print stylesheet, and `head_custom.html` / `foot_custom.html` hooks.
 
@@ -62,13 +62,15 @@ Below is a complete `config.yaml` reference:
 
 ```yaml
 baseurl: "https://example.com/"
-languageCode: "en-us"
+locale: "en-US"
 defaultContentLanguage: "en" # Built-in i18n: "en" or "zh"
 title: "Hugo Zen"
 theme: "hugo-zen"
 
 # Optional: Google Analytics 4 Measurement ID
-googleAnalytics: ""
+services:
+  googleAnalytics:
+    id: ""
 
 enableEmoji: true
 hasCJKLanguage: true
@@ -78,9 +80,8 @@ permalinks:
   post: "/post/:year/:month/:day/:slug/"
   note: "/note/:year/:month/:day/:slug/"
 
-# Required for Cmd+K instant search (/index.json)
-outputs:
-  home: ["HTML", "RSS", "JSON"]
+# Hugo native search is enabled out of the box via the theme's hugo.toml.
+# Set search.enable = false (or params.enableSearch = false) to disable it.
 
 menu:
   footer:

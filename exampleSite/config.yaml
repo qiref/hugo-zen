@@ -1,19 +1,19 @@
 baseurl: "https://example.com/"
-languageCode: "en-us"
+locale: "en-US"
 defaultContentLanguage: "en"
 title: "Hugo Zen"
 theme: "hugo-zen"
-googleAnalytics: ""
 enableEmoji: true
 hasCJKLanguage: true
 footnotereturnlinkcontents: "↩"
 
+services:
+  googleAnalytics:
+    id: ""
+
 permalinks:
   post: "/post/:year/:month/:day/:slug/"
   note: "/note/:year/:month/:day/:slug/"
-
-outputs:
-  home: ["HTML", "RSS", "JSON"]
 
 menu:
   footer:
