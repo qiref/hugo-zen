@@ -49,10 +49,11 @@
       {{- end -}}
     {{- end -}}
     {{- if $searchClientURL }}
+    {{- $postPage := site.GetPage "/post" | default (site.GetPage "/posts") -}}
     <div id="search-modal" class="search-modal" aria-hidden="true"
          data-search-client="{{ $searchClientURL }}"
          data-url-home="{{ "/" | relURL }}"
-         data-url-post="{{ "post/" | relURL }}"
+         data-url-post="{{ with $postPage }}{{ .RelPermalink }}{{ else }}{{ "post/" | relURL }}{{ end }}"
          data-url-note="{{ "note/" | relURL }}"
          data-url-tags="{{ "tags/" | relURL }}"
          data-url-about="{{ "about/" | relURL }}">

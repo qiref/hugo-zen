@@ -23,7 +23,7 @@
   {{- if isset .Params "comments" -}}
     {{- $showComments = .Params.comments -}}
   {{- else -}}
-    {{- $showComments = eq .Section "post" -}}
+    {{- $showComments = in (slice "post" "posts") .Section -}}
   {{- end -}}
 {{- end -}}
 

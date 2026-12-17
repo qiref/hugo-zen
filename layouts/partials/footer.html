@@ -8,8 +8,10 @@
   {{- end -}}
 {{- end -}}
 
+{{- $hasPosts := ne (site.GetPage "/post" | default (site.GetPage "/posts")) nil -}}
 {{- $hasNotes := gt (len (where site.RegularPages "Type" "==" "note")) 0 -}}
 {{- $hasAbout := ne (site.GetPage "/about") nil -}}
+{{- $hasTags := gt (len site.Taxonomies.tags) 0 -}}
 {{- $searchablePages := where site.RegularPages.ByDate.Reverse "Type" "not in" (slice "search") -}}
 {{- $recentPosts := slice -}}
 {{- range first 5 $searchablePages -}}
@@ -50,8 +52,10 @@
   "commentsFallbackLink" (i18n "comments_fallback_link")
   "heatmapJumpTpl" (i18n "heatmap_jump_tpl")
   "heatmapCellTpl" (i18n "heatmap_cell_tpl")
+  "hasPosts" $hasPosts
   "hasNotes" $hasNotes
   "hasAbout" $hasAbout
+  "hasTags" $hasTags
   "totalPosts" (len $searchablePages)
   "recentPosts" $recentPosts
 -}}

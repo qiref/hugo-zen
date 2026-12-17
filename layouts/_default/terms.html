@@ -1,6 +1,6 @@
 {{ partial "header.html" . }}
 
-{{- $allPages := where site.RegularPages "Section" "in" (slice "post" "note") -}}
+{{- $allPages := where site.RegularPages "Section" "in" (slice "post" "posts" "note") -}}
 {{- if eq (len $allPages) 0 }}{{ $allPages = site.RegularPages }}{{ end -}}
 {{- $coreThreshold := default 3 .Site.Params.coreTagThreshold -}}
 

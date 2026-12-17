@@ -1,4 +1,4 @@
-{{- $allPosts := where site.RegularPages "Type" "in" (slice "post" "note") -}}
+{{- $allPosts := where site.RegularPages "Type" "in" (slice "post" "posts" "note") -}}
 {{- if eq (len $allPosts) 0 }}{{ $allPosts = site.RegularPages }}{{ end -}}
 {{- $heatmapItems := slice -}}
 {{- range $allPosts -}}

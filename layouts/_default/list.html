@@ -3,8 +3,8 @@
 {{- $pages := .Pages -}}
 {{- if eq .Section "note" }}
   {{- $pages = where .Pages "Type" "==" "note" -}}
-{{- else if eq .Section "post" }}
-  {{- $pages = where .Pages "Type" "==" "post" -}}
+{{- else if in (slice "post" "posts") .Section }}
+  {{- $pages = where .Pages "Type" "in" (slice "post" "posts") -}}
 {{- else }}
   {{- $pages = where .Pages "Section" "!=" "" -}}
 {{- end }}
@@ -21,7 +21,7 @@
 
   <header class="list-header">
     {{- $title := .Title -}}
-    {{- if and (eq .Section "post") (eq .Kind "section") }}{{ $title = i18n "section_post" }}{{ end -}}
+    {{- if and (in (slice "post" "posts") .Section) (eq .Kind "section") }}{{ $title = i18n "section_post" }}{{ end -}}
     {{- if and (eq .Section "note") (eq .Kind "section") }}{{ $title = i18n "section_note" }}{{ end -}}
     <h1 class="list-title">{{ if eq .Kind "term" }}<span class="list-title-hash">#</span>{{ end }}{{ $title | markdownify }}</h1>
     <div class="list-meta">
